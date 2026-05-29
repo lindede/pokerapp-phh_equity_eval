@@ -1,0 +1,15 @@
+{
+    "cmake.configureOnOpen": true,
+    "cmake.useCMakePresets": "always",
+    "cmake.configurePreset": "msys2-ucrt64",
+    "cmake.buildPreset": "msys2-ucrt64",
+    "cmake.buildType": "Release",
+    "cmake.generator": "MinGW Makefiles",
+    "cmake.preferredGenerators": [
+        "MinGW Makefiles"
+    ],
+    "cmake.environment": {
+        "PATH": "D:/msys64/ucrt64/bin;D:/msys64/usr/bin"
+    },
+    "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json"
+}
