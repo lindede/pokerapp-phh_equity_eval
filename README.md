@@ -50,6 +50,10 @@ pokerapp-phh_equity_eval.exe equity -h AcAs,KcKd -b 5c8s9h
 pokerapp-phh_equity_eval.exe equity -h AcAs,KcKd -c
 # 81.946% 18.054%
 
+# 脚本调用：权益 + 玩家1牌型分布 + 被击败时对手牌型分布
+pokerapp-phh_equity_eval.exe equity -h Ts9d,ALL,ALL,ALL --hd-bhd -m 100000
+# 权益1 权益2 权益3 权益4  玩家1十类牌型%...  击败玩家1时对手十类牌型%...
+
 # wildcard 大局面：蒙特卡洛 10 万次
 pokerapp-phh_equity_eval.exe equity -h AcAs,ALL -m 100000
 
@@ -58,6 +62,8 @@ pokerapp-phh_equity_eval.exe equity -h AcAs,KcKd --json
 ```
 
 ## 命令行
+
+### `equity`
 
 ```text
 pokerapp-phh_equity_eval.exe equity [options]
@@ -70,9 +76,19 @@ pokerapp-phh_equity_eval.exe equity [options]
 | `-f, --file <path>` | 批量输入文件（每行一条任务） |
 | `-m, --mc <N>` | 蒙特卡洛采样 N 次（不加则精确枚举） |
 | `-c, --call` | 仅输出权益，如 `81.946% 18.054%` |
+| `--hd-bhd` | 脚本输出：各席位权益 + 玩家1牌型分布 + 击败玩家1时的对手牌型分布 |
 | `--json` | JSON 格式输出 |
 | `-q, --quiet` | 精简文本输出（不打印 method/board 等元信息） |
 | `--help` | 显示帮助 |
+
+### `hd-names`
+
+返回德州扑克牌型名称列表（从弱到强），空格分隔：
+
+```bash
+pokerapp-phh_equity_eval.exe hd-names
+# 高牌 一对 两对 三条 顺子 同花 葫芦 四条 同花顺 皇家同花顺
+```
 
 ### 计算模式
 

@@ -5,12 +5,17 @@
 #define PENUM_SHOWDOWNENUMERATOR_H_
 
 #include "CardDistribution.h"
-#include <pokerstove/peval/PokerHandEvaluator.h>
+#include <functional>
 #include <memory>
+#include <pokerstove/peval/PokerHandEvaluator.h>
 #include <vector>
 
 namespace pokerstove
 {
+using PostShowdownCallback = std::function<void(const std::vector<PokerHandEvaluation>& evals,
+                                                const std::vector<EquityResult>& iteration_results,
+                                                double weight)>;
+
 class ShowdownEnumerator
 {
 public:
@@ -22,7 +27,8 @@ public:
     std::vector<EquityResult>
     calculateEquity(const std::vector<CardDistribution>& dists,
                     const CardSet& board,
-                    std::shared_ptr<PokerHandEvaluator> peval) const;
+                    std::shared_ptr<PokerHandEvaluator> peval,
+                    PostShowdownCallback post_showdown = nullptr) const;
 };
 }  // namespace pokerstove
 

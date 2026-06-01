@@ -48,6 +48,24 @@ void print_equity_call(const EquityResult& result) {
     std::cout << '\n';
 }
 
+void print_equity_hd_hhd(const HdHhdResult& result) {
+    std::cout << std::fixed << std::setprecision(3);
+    const EquityResult& equity = result.equity;
+    for (size_t i = 0; i < equity.equities.size(); ++i) {
+        if (i > 0) {
+            std::cout << ' ';
+        }
+        std::cout << (equity.equities[i] * 100.0) << '%';
+    }
+    for (size_t i = 0; i < kHoldemHandTypeCount; ++i) {
+        std::cout << ' ' << (result.hero_hand_type[i] * 100.0) << '%';
+    }
+    for (size_t i = 0; i < kHoldemHandTypeCount; ++i) {
+        std::cout << ' ' << (result.beats_hero_hand_type[i] * 100.0) << '%';
+    }
+    std::cout << '\n';
+}
+
 void print_equity_text(const EquityResult& result, const std::vector<Card>& board, bool quiet) {
     if (!quiet) {
         std::cout << "method: " << method_to_string(result.method) << '\n';

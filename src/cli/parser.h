@@ -14,6 +14,7 @@ struct EquityCommandOptions {
     int mc_samples{0};
     bool json{false};
     bool call{false};
+    bool hd_bhd{false};
     bool quiet{false};
     bool help{false};
 };

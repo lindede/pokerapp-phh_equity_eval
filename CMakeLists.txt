@@ -27,8 +27,12 @@ add_library(equity_core
     src/eval/hand_evaluator.cpp
     src/eval/equity_calc.cpp
     src/eval/equity_calc_mc.cpp
+    src/eval/equity_calc_hd_hhd.cpp
+    src/eval/hand_distribution.cpp
     src/cli/parser.cpp
     src/cli/output.cpp
+    src/cli/hand_names.cpp
+    src/util/console_encoding.cpp
 )
 
 target_include_directories(equity_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)

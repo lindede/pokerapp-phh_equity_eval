@@ -8,6 +8,7 @@
 namespace poker {
 
 void print_equity_call(const EquityResult& result);
+void print_equity_hd_hhd(const HdHhdResult& result);
 void print_equity_text(const EquityResult& result, const std::vector<Card>& board, bool quiet);
 void print_equity_json(const EquityResult& result, const std::vector<Card>& board);
 std::string method_to_string(CalcMethod method);

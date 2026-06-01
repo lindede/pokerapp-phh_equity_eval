@@ -52,6 +52,7 @@ void print_equity_help() {
               << "  -f, --file <path>     Batch input file (one task per line)\n"
               << "  -m, --mc <N>          Monte Carlo with N samples (omit for exact enum)\n"
               << "  -c, --call            Output equities only, e.g. 81.946% 18.054%\n"
+              << "      --hd-bhd          Hero equity + hand-type distributions (script output)\n"
               << "      --json            Output in JSON format\n"
               << "  -q, --quiet           Suppress non-result messages\n"
               << "      --help            Show this help\n\n"
@@ -60,6 +61,7 @@ void print_equity_help() {
               << "  equity -h AcAs,*,*,*,*,*\n"
               << "  equity -h AcAs,ALL -m 100000\n"
               << "  equity -h AcAs,KcKd -c\n"
+              << "  equity -h Ts9d,ALL,ALL,ALL --hd-bhd\n"
               << "  equity -h AcAs,{AA,KK,QQ,AK},*,*,*,*\n";
 }
 
@@ -80,6 +82,10 @@ EquityCommandOptions parse_equity_args(int argc, char** argv) {
         }
         if (arg == "-c" || arg == "--call") {
             opts.call = true;
+            continue;
+        }
+        if (arg == "--hd-bhd") {
+            opts.hd_bhd = true;
             continue;
         }
         if (arg == "-q" || arg == "--quiet") {
@@ -110,6 +116,12 @@ EquityCommandOptions parse_equity_args(int argc, char** argv) {
             continue;
         }
         throw ParseError{"unknown or incomplete argument: " + arg, 1};
+    }
+    if (opts.hd_bhd && opts.call) {
+        throw ParseError{"--hd-bhd cannot be combined with --call", 1};
+    }
+    if (opts.hd_bhd && opts.json) {
+        throw ParseError{"--hd-bhd cannot be combined with --json", 1};
     }
     return opts;
 }

@@ -1,7 +1,9 @@
+#include "cli/hand_names.h"
 #include "cli/output.h"
 #include "cli/parser.h"
 #include "card/deck.h"
 #include "eval/equity_calc.h"
+#include "util/console_encoding.h"
 
 #include <iostream>
 #include <stdexcept>
@@ -22,6 +24,12 @@ int run_equity_task(const poker::EquityCommandOptions& opts, const std::vector<s
     request.mc_samples = opts.mc_samples;
 
     try {
+        if (opts.hd_bhd) {
+            const poker::HdHhdResult result = poker::calculate_equity_hd_hhd(request);
+            poker::print_equity_hd_hhd(result);
+            return 0;
+        }
+
         const poker::EquityResult result = poker::calculate_equity(request);
         if (opts.call) {
             poker::print_equity_call(result);
@@ -48,7 +56,7 @@ int run_equity_command(int argc, char** argv) {
         if (!opts.batch_file.empty()) {
             const auto tasks = poker::parse_batch_file(opts.batch_file);
             for (size_t i = 0; i < tasks.size(); ++i) {
-                if (!opts.call && !opts.quiet && !opts.json && tasks.size() > 1) {
+                if (!opts.call && !opts.quiet && !opts.json && !opts.hd_bhd && tasks.size() > 1) {
                     std::cout << "# task line " << tasks[i].line_number << '\n';
                 }
                 const int code = run_equity_task(opts, tasks[i].seat_specs, tasks[i].board);
@@ -79,13 +87,16 @@ int run_equity_command(int argc, char** argv) {
 void print_top_help() {
     std::cout << "Usage: pokerapp-phh_equity_eval <command> [options]\n\n"
               << "Commands:\n"
-              << "  equity    Calculate Texas Hold'em equities\n\n"
+              << "  equity      Calculate Texas Hold'em equities\n"
+              << "  hd-names    List hand-ranking names (高牌 ... 皇家同花顺)\n\n"
               << "Run 'pokerapp-phh_equity_eval equity --help' for more information.\n";
 }
 
 }  // namespace
 
 int main(int argc, char** argv) {
+    poker::init_console_encoding();
+
     if (argc < 2) {
         print_top_help();
         return 1;
@@ -94,6 +105,9 @@ int main(int argc, char** argv) {
     const std::string command = argv[1];
     if (command == "equity") {
         return run_equity_command(argc - 1, argv + 1);
+    }
+    if (command == "hd-names") {
+        return poker::run_hd_names_command(argc - 1, argv + 1);
     }
     if (command == "--help" || command == "-h") {
         print_top_help();

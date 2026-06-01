@@ -22,7 +22,8 @@ ShowdownEnumerator::ShowdownEnumerator() {}
 
 vector<EquityResult> ShowdownEnumerator::calculateEquity(const vector<CardDistribution>& dists,
                                                          const CardSet& board,
-                                                         std::shared_ptr<PokerHandEvaluator> peval) const
+                                                         std::shared_ptr<PokerHandEvaluator> peval,
+                                                         PostShowdownCallback post_showdown) const
 {
     if (peval.get() == NULL)
         throw runtime_error("ShowdownEnumerator, null evaluator");
@@ -103,10 +104,20 @@ vector<EquityResult> ShowdownEnumerator::calculateEquity(const vector<CardDistri
                 // TODO: do we need this if/else, or can we just use the if
                 // clause? A: need to rework tracking of whether a board is
                 // needed
+                vector<EquityResult> iter_results(ndists, EquityResult());
                 if (nboards > 0)
-                    peval->evaluateShowdown(ehands, ehands[ndists], evals, results, weight);
+                    peval->evaluateShowdown(ehands, ehands[ndists], evals, iter_results, weight);
                 else
-                    peval->evaluateShowdown(ehands, board, evals, results, weight);
+                    peval->evaluateShowdown(ehands, board, evals, iter_results, weight);
+
+                for (size_t i = 0; i < ndists; i++)
+                {
+                    results[i].winShares += iter_results[i].winShares;
+                    results[i].tieShares += iter_results[i].tieShares;
+                }
+
+                if (post_showdown)
+                    post_showdown(evals, iter_results, weight);
             } while (pe.next());
         }
     } while (o.next());
