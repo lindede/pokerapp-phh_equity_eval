@@ -54,6 +54,13 @@ pokerapp-phh_equity_eval.exe equity -h AcAs,KcKd -c
 pokerapp-phh_equity_eval.exe equity -h Ts9d,ALL,ALL,ALL --hd-bhd -m 100000
 # 权益1 权益2 权益3 权益4  玩家1十类牌型%...  击败玩家1时对手十类牌型%...
 
+# 当前成牌（解说/防幻觉）：确定性牌型，不是 runout 分布
+pokerapp-phh_equity_eval.exe hand-type -h AsKh -b Ah2h9h
+# 一对
+pokerapp-phh_equity_eval.exe hand-type -h AsKh -b Ah2h9h --with-draws
+# 一对 听花
+pokerapp-phh_equity_eval.exe hand-type -h AsKh -b Ah2h9h --json --with-draws
+
 # wildcard 大局面：蒙特卡洛 10 万次
 pokerapp-phh_equity_eval.exe equity -h AcAs,ALL -m 100000
 
@@ -89,6 +96,34 @@ pokerapp-phh_equity_eval.exe equity [options]
 pokerapp-phh_equity_eval.exe hd-names
 # 高牌 一对 两对 三条 顺子 同花 葫芦 四条 同花顺 皇家同花顺
 ```
+
+### `hand-type`
+
+对**单一**具体底牌 + 当前公共牌，输出**确定性当前成牌**（可选听牌标签）。  
+用于解说 facts 注入与「明明没同花却说有」类幻觉校验。  
+与 `equity --hd-bhd` 不同：后者是剩余街道跑完后的**最终成牌分布**，不能当「此刻成牌」。
+
+```bash
+pokerapp-phh_equity_eval.exe hand-type -h AsKh -b Ah2h9h
+# 一对
+
+pokerapp-phh_equity_eval.exe hand-type -h AsKh -b Ah2h9h --with-draws
+# 一对 听花
+
+pokerapp-phh_equity_eval.exe hand-type -h AsKh -b Ah2h9h -c
+# 1
+
+pokerapp-phh_equity_eval.exe hand-type -h AsKh -b Ah2h9h --json --with-draws
+# {"made":"一对","made_index":1,"hole":"AsKh","board":"Ah2h9h","board_len":3,"draws":["听花"],"draw_codes":["flush_draw"]}
+```
+
+| 选项 | 说明 |
+|------|------|
+| `-h, --hole` | 底牌 2 张，如 `AsKh`（亦接受 `--hands`） |
+| `-b, --board` | 公共牌 0–5 张 |
+| `-c, --call` | 仅输出 `made_index`（0–9） |
+| `--with-draws` | 附加听牌：听花 / 后门花 / 两头顺 / 卡顺 / 后门顺 |
+| `--json` | JSON 对象 |
 
 ### 计算模式
 

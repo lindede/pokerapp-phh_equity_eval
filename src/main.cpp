@@ -3,6 +3,7 @@
 #include "cli/parser.h"
 #include "card/deck.h"
 #include "eval/equity_calc.h"
+#include "eval/hand_type.h"
 #include "util/console_encoding.h"
 
 #include <iostream>
@@ -88,8 +89,10 @@ void print_top_help() {
     std::cout << "Usage: pokerapp-phh_equity_eval <command> [options]\n\n"
               << "Commands:\n"
               << "  equity      Calculate Texas Hold'em equities\n"
-              << "  hd-names    List hand-ranking names (高牌 ... 皇家同花顺)\n\n"
-              << "Run 'pokerapp-phh_equity_eval equity --help' for more information.\n";
+              << "  hd-names    List hand-ranking names (高牌 ... 皇家同花顺)\n"
+              << "  hand-type   Current made hand (+ optional draws) for one hole+board\n\n"
+              << "Run 'pokerapp-phh_equity_eval equity --help' for more information.\n"
+              << "Run 'pokerapp-phh_equity_eval hand-type --help' for hand-type usage.\n";
 }
 
 }  // namespace
@@ -108,6 +111,9 @@ int main(int argc, char** argv) {
     }
     if (command == "hd-names") {
         return poker::run_hd_names_command(argc - 1, argv + 1);
+    }
+    if (command == "hand-type") {
+        return poker::run_hand_type_command(argc - 1, argv + 1);
     }
     if (command == "--help" || command == "-h") {
         print_top_help();

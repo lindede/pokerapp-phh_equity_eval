@@ -25,6 +25,7 @@ add_library(equity_core
     src/card/deck.cpp
     src/range/range_parser.cpp
     src/eval/hand_evaluator.cpp
+    src/eval/hand_type.cpp
     src/eval/equity_calc.cpp
     src/eval/equity_calc_mc.cpp
     src/eval/equity_calc_hd_hhd.cpp
@@ -56,6 +57,7 @@ if(BUILD_TESTS)
     add_executable(equity_tests
         tests/test_card.cpp
         tests/test_hand_evaluator.cpp
+        tests/test_hand_type.cpp
         tests/test_range_parser.cpp
         tests/test_equity_calc.cpp
     )
